@@ -6,10 +6,9 @@ package service
 
 import (
 	"context"
+	"log/slog"
 
 	ts "extend-custom-task-service/pkg/pb/task_scheduler"
-
-	"github.com/sirupsen/logrus"
 )
 
 type TaskSchedulerServiceImpl struct {
@@ -24,7 +23,7 @@ func NewTaskSchedulerService(myService *MyServiceServerImpl) *TaskSchedulerServi
 }
 
 func (t *TaskSchedulerServiceImpl) RunScheduledTask(ctx context.Context, req *ts.ScheduledTaskRequest) (*ts.ScheduledTaskResponse, error) {
-	logrus.Infof("Task started")
+	slog.Default().InfoContext(ctx, "Task started")
 
 	// Increment task execution count in the main service
 	t.myService.IncrementTaskExecutionCount()
